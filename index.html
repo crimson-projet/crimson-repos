@@ -1,1 +1,51 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050001" />
+    <title>CRIMSON AI</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>CRIMSON AI</h1>
+      <div class="controls">
+        <select id="persona-select" aria-label="Choisir le style anime"></select>
+        <button id="clear-btn" type="button">Reset</button>
+      </div>
+    </header>
 
+    <div id="error-banner" class="error-banner" hidden></div>
+
+    <main id="messages" class="messages" aria-live="polite"></main>
+
+    <form id="chat-form" class="composer">
+      <input
+        id="image-url-input"
+        type="url"
+        placeholder="URL image (optionnel)..."
+        autocomplete="off"
+      />
+      <div class="composer-row">
+        <input
+          id="prompt-input"
+          type="text"
+          placeholder="Écris ton message..."
+          autocomplete="off"
+        />
+        <button type="submit">Envoyer</button>
+      </div>
+    </form>
+
+    <script type="module" src="./app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+    </script>
+  </body>
+</html>
