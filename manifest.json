@@ -1,1 +1,10 @@
-
+{
+  "name": "CRIMSON AI",
+  "short_name": "CRIMSON AI",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050001",
+  "theme_color": "#ff1a40",
+  "icons": []
+}
